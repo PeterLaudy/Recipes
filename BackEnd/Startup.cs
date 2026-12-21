@@ -262,12 +262,6 @@ namespace Recepten
             }
         }
 
-        /// <summary>
-        /// Create a user role for this application if it does not yet exists.
-        /// </summary>
-        /// <remarks>
-        /// No sense in making this async, as the caller method cannot be async.
-        /// </remarks>
         private void AddRoleIfNotExists(RoleManager<ApplicationRole> roleManager, string roleName)
         {
             if (!roleManager.RoleExistsAsync(roleName).Result)

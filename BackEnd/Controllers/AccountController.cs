@@ -80,13 +80,6 @@ namespace Recepten.Controllers
                     $" en minstens {options.RequiredUniqueChars} verschillende karakters bevatten" : "");
         }
 
-        /// <summary>
-        /// Add the authentication token to the request header
-        /// </summary>
-        /// <remarks>
-        /// If token is null or empty, we tell Angular we logged out.
-        /// </remarks>
-        /// <param name="token">The token to add to the header</param>
         private void AddAuthenticationTokenToRequest(string token)
         {
             // The middleware can attach the authentication header with value Register First.
@@ -184,16 +177,6 @@ namespace Recepten.Controllers
 
         #region All code for registering new user and verifying their email address
 
-        /// <summary>
-        /// Create a new user and add it to the databse.
-        /// </summary>
-        /// <remarks>
-        /// If this is the first user which is added, it will get superpower privileges.
-        /// An error message always contains a space, a username not. It's a bit dodgy,
-        /// but it works. I don't like using out parameters.
-        /// </remarks>
-        /// <param name="model">The info about this user as received from the frontend.</param>
-        /// <returns>The username of the newly generated user or an error message if the call failed.</returns>
         private async Task<string> AddNewUserAsync(RegisterUserModel model)
         {
             if (null == await this.userManager.FindByNameAsync(model.UserName))
@@ -234,10 +217,6 @@ namespace Recepten.Controllers
             return "Username is already registered";
         }
 
-        /// <summary>
-        /// Send the user an email to verify their email address.
-        /// </summary>
-        /// <param name="user">The user to send the mail to.</param>
         private async Task SendEmailVerificationMail(ApplicationUser user)
         {
             var token = await this.authenticationManager.CreateBase64Token(PURPOSE_VERIFY_EMAIL, this.userManager, user);
@@ -250,10 +229,6 @@ namespace Recepten.Controllers
 
         [HttpPost]
         [Route("/api/register-user")]
-        /// <summary>
-        /// We add a new user to the database. This can only be done by somebody with an admin role.
-        /// Unless we have no users at all, then the first user to sign up will become admin.
-        /// </summary>
         public async Task<JsonResult> RegisterUser([FromBody] RegisterUserModel model)
         {
             logger.LogInformation($"Registering new user.");
@@ -294,10 +269,6 @@ namespace Recepten.Controllers
 
         [HttpPost]
         [Route("/api/verify-email")]
-        /// <summary>
-        /// The user clicked the email verification link they received.
-        /// The token in the link is send to us by the frontend.
-        /// </summary>
         public async Task<JsonResult> VerifyEmail([FromBody] VerifyEmailModel model)
         {
             logger.LogInformation("Verifying email address.");

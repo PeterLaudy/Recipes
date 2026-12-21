@@ -29,12 +29,6 @@ namespace Recepten.Services
             securityKey = new(Encoding.ASCII.GetBytes(configuration.GetValue("JWT:JWTKey", string.Empty)));
         }
 
-        /// <summary>
-        /// Return the claims for the given user.
-        /// It contains the username and all roles for this user.
-        /// </summary>
-        /// <param name="user"></param>
-        /// <returns></returns>
         private async Task<ClaimsIdentity> GenerateClaims(string purpose, UserManager<ApplicationUser> userManager, ApplicationUser user)
         {
             var claims = new ClaimsIdentity();

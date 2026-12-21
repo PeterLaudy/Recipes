@@ -48,22 +48,6 @@ namespace Recepten.Controllers
         [Required]
         public List<Hoeveelheid> Hoeveelheden { get; set; }
 
-        /// <summary>
-        /// Save the recipe to the database.
-        /// </summary>
-        /// <remarks>
-        /// The trick is to do this with the least amount of actual writes
-        /// to the underlying database.
-        /// Another less obvious challenge is to make sure that we don't duplicate
-        /// entries in the database. When we get the data from the frontend, we don't
-        /// always have the database ID's. We must make sure that we don't duplicate
-        /// ID's but also keep the amount of entries in the database to a minimum.
-        /// When deleting Hoeveelheden it can be that not all Eenheden en Ingredienten
-        /// are still used. For now there is no check on that. On the other hand it is
-        /// also not a problem as these entities may be used by new recipes.
-        /// </remarks>
-        /// <param name="context"></param>
-        /// <returns></returns>
         internal string SaveToDB(Context context)
         {
             Gerecht.SaveToContext(context);

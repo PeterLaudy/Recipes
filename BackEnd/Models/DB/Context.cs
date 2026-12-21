@@ -7,9 +7,6 @@ using Microsoft.Extensions.Logging;
 
 namespace Recepten.Models.DB
 {
-    /// <summary>
-    /// Database context for the application.
-    /// </summary>
     public class Context : IdentityDbContext<ApplicationUser, ApplicationRole, Guid>
     {
         private ILogger<Context> logger;
