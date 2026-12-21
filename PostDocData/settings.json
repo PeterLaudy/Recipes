@@ -1,0 +1,123 @@
+{
+    "Root": "..",
+    "Source": {
+        "Include": [
+            "/BackEnd/**/*.cs"
+        ],
+        "Exclude": [
+            "/BackEnd/wwwroot/**/*"
+        ]
+    },
+    "Design": {
+        "Roles": [
+            { "Name": "Title" },
+            { "Name": "Description" },
+            { "Name": "Parameter", "Multiple": true, "Attributes": [ "Name" ] },
+            { "Name": "TypeParameter", "Multiple": true, "Attributes": [ "Name" ] },
+            { "Name": "Returns" },
+            { "Name": "Value" },
+            { "Name": "Exceptions", "Multiple": true, "Attributes": [ "Type" ] },
+            { "Name": "SeeAlso", "Multiple": true, "Attributes": [ "Reference", "Url" ] },
+            { "Name": "Inherit", "Attributes": [ "Reference" ], "Exclusive": true },
+            { "Name": "Deprecated" },
+            { "Name": "Example" },
+            { "Name": "Author", "Multiple": true },
+            { "Name": "Since" },
+            { "Name": "Version" },
+            { "Name": "Reference", "Attributes": [ "Reference", "Url" ] },
+            { "Name": "ParameterReference", "Attributes": [ "Name" ] },
+            { "Name": "TypeParameterReference", "Attributes": [ "Name" ] },
+            { "Name": "Code" },
+            { "Name": "Literal" }
+        ],
+        "Languages": [
+            {
+                "Name": "C#",
+                "Extensions": [ ".cs" ],
+                "Parser": "C-Sharp",
+                "Tags": [
+                    { "Name": "summary", "Role": "Title" },
+                    { "Name": "remarks", "Role": "Description" },
+                    { "Name": "param", "Role": "Parameter", "Attributes": [ { "Name": "name", "RoleAttribute": "Name" } ] },
+                    { "Name": "typeparam", "Role": "TypeParameter", "Attributes": [ { "Name": "name", "RoleAttribute": "Name" } ] },
+                    { "Name": "returns", "Role": "Returns" },
+                    { "Name": "value", "Role": "Value" },
+                    { "Name": "exception", "Role": "Exceptions", "Attributes": [ { "Name": "cref", "RoleAttribute": "Type" } ] },
+                    { "Name": "seealso", "Role": "SeeAlso", "Attributes": [ { "Name": "cref", "RoleAttribute": "Reference" }, { "Name": "href", "RoleAttribute": "Url" } ] },
+                    { "Name": "inheritdoc", "Role": "Inherit", "Attributes": [ { "Name": "cref", "RoleAttribute": "Reference" } ] },
+                    { "Name": "deprecated", "Role": "Deprecated" },
+                    { "Name": "example", "Role": "Example" },
+                    { "Name": "author", "Role": "Author" },
+                    { "Name": "since", "Role": "Since" },
+                    { "Name": "version", "Role": "Version" }
+                ],
+                "SingleLine": "//",
+                "Block": [ "/*", "*/" ],
+                "DocComStyles": [
+                    { "Markers": [ "///" ], "Markup": "XML", "Preferred": true },
+                    { "Markers": [ "/**", " * ", " */" ], "Markup": "XML" }
+                ]
+            },
+            {
+                "Name": "Java",
+                "Extensions": [ ".java" ],
+                "Parser": "Java",
+                "Tags": [
+                    { "Name": "#title", "Role": "Title", "Preferred": true },
+                    { "Name": "summary", "Role": "Title", "Inline": true },
+                    { "Name": "#body", "Role": "Description" },
+                    { "Name": "param", "Role": "Parameter", "Attributes": [ { "Name": "name", "RoleAttribute": "Name" } ] },
+                    { "Name": "#typeparam", "Role": "TypeParameter", "Attributes": [ { "Name": "name", "RoleAttribute": "Name" } ] },
+                    { "Name": "return", "Role": "Returns", "Preferred": true },
+                    { "Name": "return", "Role": "Returns", "Inline": true },
+                    { "Name": "throws", "Role": "Exceptions", "Attributes": [ { "Name": "type", "RoleAttribute": "Type" } ], "Preferred": true },
+                    { "Name": "exception", "Role": "Exceptions", "Attributes": [ { "Name": "type", "RoleAttribute": "Type" } ] },
+                    { "Name": "see", "Role": "SeeAlso", "Attributes": [ { "Name": "reference", "RoleAttribute": "Reference" } ], "Preferred": true },
+                    { "Name": "spec", "Role": "SeeAlso", "Attributes": [ { "Name": "url", "RoleAttribute": "Url" } ] },
+                    { "Name": "inheritDoc", "Role": "Inherit", "Inline": true },
+                    { "Name": "deprecated", "Role": "Deprecated" },
+                    { "Name": "snippet", "Role": "Example", "Inline": true },
+                    { "Name": "author", "Role": "Author" },
+                    { "Name": "since", "Role": "Since" },
+                    { "Name": "version", "Role": "Version" }
+                ],
+                "SingleLine": "//",
+                "Block": [ "/*", "*/" ],
+                "DocComStyles": [
+                    { "Markers": [ "/**", " * ", " */" ], "Markup": "HTML", "Preferred": true },
+                    { "Markers": [ "///" ], "Markup": "Markdown" }
+                ]
+            },
+            {
+                "Name": "JavaScript",
+                "Extensions": [ ".js" ],
+                "Parser": "JavaScript",
+                "Tags": [
+                    { "Name": "summary", "Role": "Title" },
+                    { "Name": "remarks", "Role": "Description" }
+                ],
+                "SingleLine": "//",
+                "Block": [ "/*", "*/" ],
+                "DocComStyles": [
+                    { "Markers": [ "///" ], "Markup": "XML", "Preferred": true },
+                    { "Markers": [ "/**", " * ", " */" ], "Markup": "XML" }
+                ]
+            },
+            {
+                "Name": "TypeScript",
+                "Extensions": [ ".ts" ],
+                "Parser": "TypeScript",
+                "Tags": [
+                    { "Name": "summary", "Role": "Title" },
+                    { "Name": "remarks", "Role": "Description" }
+                ],
+                "SingleLine": "//",
+                "Block": [ "/*", "*/" ],
+                "DocComStyles": [
+                    { "Markers": [ "///" ], "Markup": "XML", "Preferred": true },
+                    { "Markers": [ "/**", " * ", " */" ], "Markup": "XML" }
+                ]
+            }
+        ]
+    }
+}
