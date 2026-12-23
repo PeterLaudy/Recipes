@@ -5,7 +5,8 @@
             "/BackEnd/**/*.cs"
         ],
         "Exclude": [
-            "/BackEnd/wwwroot/**/*"
+            "/BackEnd/wwwroot/**/*",
+            "/Backend/Migrations/**/*"
         ]
     },
     "Design": {
